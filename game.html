@@ -1,1 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic & Math Lab | Shola Babayeva</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .lab-wrap { max-width: 720px; margin: 2.5rem auto; padding: 1.5rem; }
+    .lab-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.75rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px rgba(15,23,42,0.05); }
+    .badge { display: inline-block; background: #eef2ff; color: #3730a3; font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; align-items: center; }
+    .toggle-btn, .gate-btn, .ans-btn { padding: 0.65rem 1.1rem; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .toggle-btn.active, .gate-btn.active { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+    .ans-btn:hover { background: #eef2ff; border-color: #6366f1; }
+    .output-box { padding: 1rem 1.25rem; border-radius: 12px; font-weight: 700; font-size: 1.1rem; text-align: center; background: #f1f5f9; color: #334155; }
+    .output-box.high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .score-bar { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #475569; margin-bottom: 1rem; }
+    .feedback { margin-top: 0.85rem; font-weight: 600; min-height: 1.4rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a class="brand" href="index.html">Shola Babayeva</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="game.html" class="active">Logic Lab</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="lab-wrap">
+    <div class="lab-card">
+      <span class="badge">BONUS · INTERACTIVE LOGIC LAB</span>
+      <h1>Digital Logic & Math Playground</h1>
+      <p>Inspired by my Mathematics studies and Logic Gates hardware project at ADA University. Test logic gates live or solve the quick logic challenge below.</p>
+    </div>
+
+    <div class="lab-card">
+      <h2>1. Interactive Logic Gate Simulator</h2>
+      <p>Click inputs <strong>A</strong> and <strong>B</strong> to toggle between 0 (LOW) and 1 (HIGH), then pick a logic gate:</p>
+      <div class="controls">
+        <button id="btnA" class="toggle-btn" onclick="toggleInput('A')">Input A: 0</button>
+        <button id="btnB" class="toggle-btn" onclick="toggleInput('B')">Input B: 0</button>
+      </div>
+      <div class="controls">
+        <button class="gate-btn active" onclick="setGate('AND', this)">AND</button>
+        <button class="gate-btn" onclick="setGate('OR', this)">OR</button>
+        <button class="gate-btn" onclick="setGate('XOR', this)">XOR</button>
+        <button class="gate-btn" onclick="setGate('NAND', this)">NAND</button>
+      </div>
+      <div id="gateOutput" class="output-box">OUTPUT: 0 (LOW)</div>
+    </div>
+
+    <div class="lab-card">
+      <div class="score-bar">
+        <span>2. Quick Math & Logic Quiz</span>
+        <span id="scoreText">Score: 0 / 3</span>
+      </div>
+      <p id="questionText" style="font-size:1.05rem; font-weight:600;"></p>
+      <div id="optionsBox" class="controls"></div>
+      <p id="quizFeedback" class="feedback"></p>
+      <button id="nextBtn" class="toggle-btn" style="display:none;" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Shola Babayeva · ADA University</p>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub Profile ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    let A = 0, B = 0, gate = 'AND';
+    function toggleInput(which) {
+      if (which === 'A') { A = A ? 0 : 1; const b = document.getElementById('btnA'); b.textContent = 'Input A: ' + A; b.classList.toggle('active', A === 1); }
+      else { B = B ? 0 : 1; const b = document.getElementById('btnB'); b.textContent = 'Input B: ' + B; b.classList.toggle('active', B === 1); }
+      updateGate();
+    }
+    function setGate(g, el) {
+      gate = g;
+      document.querySelectorAll('.gate-btn').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+      updateGate();
+    }
+    function updateGate() {
+      let out = 0;
+      if (gate === 'AND') out = A & B;
+      if (gate === 'OR') out = A | B;
+      if (gate === 'XOR') out = A ^ B;
+      if (gate === 'NAND') out = (A & B) ? 0 : 1;
+      const box = document.getElementById('gateOutput');
+      box.textContent = 'OUTPUT (' + gate + '): ' + out + (out ? ' (HIGH)' : ' (LOW)');
+      box.classList.toggle('high', out === 1);
+    }
+
+    const questions = [
+      { q: 'If A = 1 and B = 0, what is the output of an XOR gate?', opts: ['0', '1', 'Undefined'], ans: '1' },
+      { q: 'What is the derivative of f(x) = 3x² + 5x?', opts: ['6x + 5', '3x + 5', '6x²'], ans: '6x + 5' },
+      { q: 'Which logic gate outputs 1 ONLY when both inputs are 1?', opts: ['OR', 'XOR', 'AND'], ans: 'AND' }
+    ];
+    let idx = 0, score = 0, answered = false;
+    function loadQuestion() {
+      answered = false;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('nextBtn').style.display = 'none';
+      const item = questions[idx];
+      document.getElementById('questionText').textContent = 'Q' + (idx + 1) + ': ' + item.q;
+      const box = document.getElementById('optionsBox');
+      box.innerHTML = '';
+      item.opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'ans-btn';
+        btn.textContent = opt;
+        btn.onclick = () => checkAns(opt);
+        box.appendChild(btn);
+      });
+    }
+    function checkAns(choice) {
+      if (answered) return;
+      answered = true;
+      const fb = document.getElementById('quizFeedback');
+      if (choice === questions[idx].ans) { score++; fb.style.color = '#166534'; fb.textContent = 'Correct! Well done.'; }
+      else { fb.style.color = '#b91c1c'; fb.textContent = 'Not quite — correct answer: ' + questions[idx].ans; }
+      document.getElementById('scoreText').textContent = 'Score: ' + score + ' / ' + questions.length;
+      if (idx < questions.length - 1) document.getElementById('nextBtn').style.display = 'inline-block';
+      else fb.textContent += ' 🎉 Challenge completed!';
+    }
+    function nextQuestion() { idx++; loadQuestion(); }
+    loadQuestion();
+  </script>
+</body>
+</html>
