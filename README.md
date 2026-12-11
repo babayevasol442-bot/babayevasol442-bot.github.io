@@ -2,9 +2,9 @@
 
 A clean, responsive personal website built with HTML5, CSS3, and a small amount of JavaScript. No frameworks.
 
-**Live site:** [https://babayevasel442-bot.github.io](https://babayevasel442-bot.github.io)
+**Live site:** [https://babayevasol442-bot.github.io](https://babayevasol442-bot.github.io)
 
-**Repository:** [https://github.com/babayevasel442-bot/babayevasel442-bot.github.io](https://github.com/babayevasel442-bot/babayevasel442-bot.github.io)
+**Repository:** [https://github.com/babayevasol442-bot/babayevasol442-bot.github.io](https://github.com/babayevasol442-bot/babayevasol442-bot.github.io)
 
 ## Pages
 
